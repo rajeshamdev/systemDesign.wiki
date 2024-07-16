@@ -50,3 +50,23 @@ A single API request, such as purchasing an item or performing a search, fans ou
 
 ![Amazon Fanning out requests](https://github.com/rajeshamdev/systemDesign/blob/main/images/AmazonRequestsFanning.png)
 
+
+**Availability** — keeping the services up and running—is the backbone of any online business. A few minutes of downtime can translate into **millions of dollars** in lost sales, and a spoiled reputation is additional. Availability is important for the success of a service and seamless user experience. It means that users can access the service and perform intended operations, whenever they want. In service level agreements (SLAs), availability is defined in percentage of time, usually represented by 9s, such as 99.999% of up time of the service. 
+
+_Note: When we scale a system to handle a surge in demand, it is also crucial to ensure service availability. No matter how much we scale, if we don’t have replicas or failover mechanisms to ensure availability, the service will likely fail, and vice versa._
+
+
+# What are the optimal 9s of availability?
+
+When deploying services, an uptime of 99.999% (five 9s) is assumed as the perfect uptime. This allows for only 0.001% of downtime. Let’s look at some calculations to see what that entails:
+
+![Five9s](https://github.com/rajeshamdev/systemDesign/blob/main/images/Five9s.png)
+
+A downtime of 0.001% equals less than 6 minutes–a service will be down for around 6 minutes in an entire year. Now, 6 minutes in a year doesn’t sound like much, but for services like Amazon, a minute can cost them around $1.2 million in sales, especially on events like Prime Day.
+
+
+(https://learn.educative.io/e3t/Ctc/RG+113/cz5H404/VVFj0y5hLs29W3jHcCF7pmsDhW197v5Z5hB8R6N2C5czq3qgyTW8wLKSR6lZ3ncN8qGpsX-hP3NW1fVs2w8vNvhNW7H8lrt3WDwrnW973fpN6Tk-GGW90Mr75991YRVW1Hdqtk1Fz6d3N8thNXL3Gwf0W7_Gz6b2PVZSqW6B10cX2NR8t3W4_zs5p3zHxC7W77Vqq59kg9LZW1NMp9l8F2gm9W67TPK32xWr3sVcLZGb6mbZNsW9fKpyT1_zq9hN6PtwrbmqN9_N17k3K7j6pByW72qWb313S0zWW6Q6QMy9gkzS8Vpvb6K4TX_T3W4nx4Jk3vCnB7W8vwQ0c4F5hYbW2B3gFq2jYPwzVQKd2l4kHv98W7KL4374n7bplW1d4bPX1DyclHW6rH6r13bgfRQW2M4qmz5hPy00dr_J5q04) of Amazon Prime Day for 2024 by looking at their sales history. Take a look at the graph below:
+
+
+Based on the [expected revenue of 2024](https://learn.educative.io/e3t/Ctc/RG+113/cz5H404/VVFj0y5hLs29W3jHcCF7pmsDhW197v5Z5hB8R6N2C5czq3qgyTW8wLKSR6lZ3ncN8qGpsX-hP3NW1fVs2w8vNvhNW7H8lrt3WDwrnW973fpN6Tk-GGW90Mr75991YRVW1Hdqtk1Fz6d3N8thNXL3Gwf0W7_Gz6b2PVZSqW6B10cX2NR8t3W4_zs5p3zHxC7W77Vqq59kg9LZW1NMp9l8F2gm9W67TPK32xWr3sVcLZGb6mbZNsW9fKpyT1_zq9hN6PtwrbmqN9_N17k3K7j6pByW72qWb313S0zWW6Q6QMy9gkzS8Vpvb6K4TX_T3W4nx4Jk3vCnB7W8vwQ0c4F5hYbW2B3gFq2jYPwzVQKd2l4kHv98W7KL4374n7bplW1d4bPX1DyclHW6rH6r13bgfRQW2M4qmz5hPy00dr_J5q04), Amazon will make approximately $5 million per minute in sales. Now, let’s see how the 9s of availability affect the downtime and, hence, the loss in revenue of Amazon Prime Day:
+
