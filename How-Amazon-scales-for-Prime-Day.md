@@ -36,7 +36,9 @@ Let’s explore the importance of availability bound to scalable systems.
 
 # Importance of scalability and availability
  
-**Scalability** is the secret sauce allowing companies like Amazon to handle massive traffic spikes without breaking a sweat. It’s about having the infrastructure to flexibly expand and contract to meet demand.
+## Scalability
+
+Scalability is the secret sauce allowing companies like Amazon to handle massive traffic spikes without breaking a sweat. It’s about having the infrastructure to flexibly expand and contract to meet demand.
 
 The 2018 Prime Day outage wasn’t just a hiccup; it was a wake-up call that even the best in the business can stumble. But many people don’t realize that ensuring scalability isn’t just about handling spikes in traffic; it’s intrinsically linked to availability.
 
@@ -49,7 +51,9 @@ A single API request, such as purchasing an item or performing a search, fans ou
 ![Amazon Fanning out requests](https://github.com/rajeshamdev/systemDesign/blob/main/images/AmazonRequestsFanning.png)
 
 
-**Availability** — keeping the services up and running—is the backbone of any online business. A few minutes of downtime can translate into **millions of dollars** in lost sales, and a spoiled reputation is additional. Availability is important for the success of a service and seamless user experience. It means that users can access the service and perform intended operations, whenever they want. In service level agreements (SLAs), availability is defined in percentage of time, usually represented by 9s, such as 99.999% of up time of the service. 
+## Availability
+
+Keeping the services up and running—is the backbone of any online business. A few minutes of downtime can translate into **millions of dollars** in lost sales, and a spoiled reputation is additional. Availability is important for the success of a service and seamless user experience. It means that users can access the service and perform intended operations, whenever they want. In service level agreements (SLAs), availability is defined in percentage of time, usually represented by 9s, such as 99.999% of up time of the service. 
 
 _Note: When we scale a system to handle a surge in demand, it is also crucial to ensure service availability. No matter how much we scale, if we don’t have replicas or failover mechanisms to ensure availability, the service will likely fail, and vice versa._
 
