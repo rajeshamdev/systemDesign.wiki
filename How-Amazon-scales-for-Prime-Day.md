@@ -18,13 +18,11 @@ _Impact: The main Amazon website and mobile app were affected, with users report
  
 While Amazon has not disclosed all the technical details, we can analyze the causes with the industry knowledge and engineering principles based on a [CNBC report](https://learn.educative.io/e3t/Ctc/RG+113/cz5H404/VVFj0y5hLs29W3jHcCF7pmsDhW197v5Z5hB8R6N2C5cxF5nR32W50kH_H6lZ3ktW91rWkR3RSRskVNvXdd7XKKvXW3Xgxfg2mW5BrN5YHHhjFHVhRW8jMRTT5s9T-FW3FpvC916H11-W4XPvJ94Gr6VKW4vq66z6yjr4MW9csBGS3HPqHvW3xqCF95DW2F_W7P9QYs3Lvqr1W8DwrzX7hfKJKW6NpYd738KMBgW3Ysvhs8dYQZgW2vVVVV7ddLnnW93knmV7FQ6BGW7krBSg4MMvk6W4nbY7b3c_h-5W8738fV7vpjK5W3x9VRX5smCrwW5LhZwQ5pnMK2W7NV5Tw5YZc52W1m7GqB4hwHjPW5wc40y3lCzlrW1BgYxJ6dF1PdW3scvGs682D9MW72fWXb1YWBLKW12b22k41RcCLVdGBXH8WVBZrW8LwFz95MCqnKW3nL59P1GgR5mW2NYtw65l9l57f7YDlmz04), which includes the following key factors to failure:
 
-The first and most important factor is the higher-than-expected spike in traffic, which exceeded Amazon’s capacity despite the preparation. This observation is obvious from Amazon’s steps, which included falling back to a simpler frontend page and blocking international traffic.
+1. The first and most important factor is the higher-than-expected spike in traffic, which exceeded Amazon’s capacity despite the preparation. This observation is obvious from Amazon’s steps, which included falling back to a simpler frontend page and blocking international traffic.
 
+1. Though Amazon used a robust microservices architecture, it might have faced issues where service dependencies caused cascaded failures. This was also reported for other Amazon services, such as Twitch, Alexa, Prime Now, etc.
 
-Though Amazon used a robust microservices architecture, it might have faced issues where service dependencies caused cascaded failures. This was also reported for other Amazon services, such as Twitch, Alexa, Prime Now, etc.
-
-
-While Amazon uses autoscaling to handle surges in traffic, there were delays in scaling up resources due to configuration issues with Amazon’s systems and services. This forced Amazon to manually deploy servers to meet the traffic load, which cost time and money.
+1. While Amazon uses autoscaling to handle surges in traffic, there were delays in scaling up resources due to configuration issues with Amazon’s systems and services. This forced Amazon to manually deploy servers to meet the traffic load, which cost time and money.
 
 The CNBC report shows that the surge in traffic was one of the main factors Amazon couldn’t handle—it made the service unavailable. The system received approximately 63.5 million requests per second on its storage and computational service (Sable).
 
