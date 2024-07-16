@@ -85,3 +85,6 @@ Amazon started as an online bookstore and is now the biggest e-commerce store wi
 
 The Amazon system needs to be highly scalable and available to provide millions of transactions per day in events such as Amazon Prime Day. Yes, you guessed it right, it should be performant and consistent as well, which, for the time being, will be considered secondary metrics; the primary metrics are scalability and availability. Let’s have a walkthrough of the Amazon backend infrastructure as given in the following high-level design:
 
+![Amazon's e-commerce system](https://github.com/rajeshamdev/systemDesign/blob/main/images/AmazonECommerceSystemDesignpng.png)
+
+
