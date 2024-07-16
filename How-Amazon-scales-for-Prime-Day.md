@@ -10,7 +10,31 @@ Let’s unpack what actually happened from a **system design** perspective — a
  
 Amazon experienced a significant outage during its Prime Day event in 2018. The outage lasted for several hours and left a noticeable impact on the shopping experience of millions of customers and, of course, on the business itself.
 
+_Impact: The main Amazon website and mobile app were affected, with users reporting issues accessing product pages, completing purchases, and loading the home page. According to the [report](https://learn.educative.io/e3t/Ctc/RG+113/cz5H404/VVFj0y5hLs29W3jHcCF7pmsDhW197v5Z5hB8R6N2C5cz63qgyTW7Y8-PT6lZ3m1W6lSQpy1QFddhW10Sjln3v0Jq-W5mDKvJ5BR-VpW8-5JyL4wqx-6N6MHlqZ-QDH5W9d0s-242SzJKW19LYVd7SDNQ7W3rF6zy7fZ2NCW7HVhXd6xLgbyW34Zm8m1QwL5KVjw4xl7pT_tFW6sQwlh4dG9qpW5b9kmx4YfmsVVXwWHs5cJW67W6FkWQb59LxRgW1KGvs84Qcr8nW5vLyWY6P76svW2_Gl_L868NTKW8KJw2v74XDlKN7PRxXz_VK2QVcgHVG8zj9NdW3jX2PJ25SgbLW6ktgp72-4SSTV9HgX38PY4R-W8tt91t3pdcjRW8Gp2sW6gc5rpf2YCGzC04), Amazon lost over 00 million in sales during the downtime — an estimated .2 million per minute._
+
+
+
+# Causes of the outage
+ 
+While Amazon has not disclosed all the technical details, we can analyze the causes with the industry knowledge and engineering principles based on a [CNBC report](https://learn.educative.io/e3t/Ctc/RG+113/cz5H404/VVFj0y5hLs29W3jHcCF7pmsDhW197v5Z5hB8R6N2C5cxF5nR32W50kH_H6lZ3ktW91rWkR3RSRskVNvXdd7XKKvXW3Xgxfg2mW5BrN5YHHhjFHVhRW8jMRTT5s9T-FW3FpvC916H11-W4XPvJ94Gr6VKW4vq66z6yjr4MW9csBGS3HPqHvW3xqCF95DW2F_W7P9QYs3Lvqr1W8DwrzX7hfKJKW6NpYd738KMBgW3Ysvhs8dYQZgW2vVVVV7ddLnnW93knmV7FQ6BGW7krBSg4MMvk6W4nbY7b3c_h-5W8738fV7vpjK5W3x9VRX5smCrwW5LhZwQ5pnMK2W7NV5Tw5YZc52W1m7GqB4hwHjPW5wc40y3lCzlrW1BgYxJ6dF1PdW3scvGs682D9MW72fWXb1YWBLKW12b22k41RcCLVdGBXH8WVBZrW8LwFz95MCqnKW3nL59P1GgR5mW2NYtw65l9l57f7YDlmz04), which includes the following key factors to failure:
+
+The first and most important factor is the higher-than-expected spike in traffic, which exceeded Amazon’s capacity despite the preparation. This observation is obvious from Amazon’s steps, which included falling back to a simpler frontend page and blocking international traffic.
+
+
+Though Amazon used a robust microservices architecture, it might have faced issues where service dependencies caused cascaded failures. This was also reported for other Amazon services, such as Twitch, Alexa, Prime Now, etc.
+
+
+While Amazon uses autoscaling to handle surges in traffic, there were delays in scaling up resources due to configuration issues with Amazon’s systems and services. This forced Amazon to manually deploy servers to meet the traffic load, which cost time and money.
+
+The CNBC report shows that the surge in traffic was one of the main factors Amazon couldn’t handle—it made the service unavailable. The system received approximately 63.5 million requests per second on its storage and computational service (Sable).
+
  
 
-_Impact: The main Amazon website and mobile app were affected, with users reporting issues accessing product pages, completing purchases, and loading the home page. According to the [report](https://learn.educative.io/e3t/Ctc/RG+113/cz5H404/VVFj0y5hLs29W3jHcCF7pmsDhW197v5Z5hB8R6N2C5cz63qgyTW7Y8-PT6lZ3m1W6lSQpy1QFddhW10Sjln3v0Jq-W5mDKvJ5BR-VpW8-5JyL4wqx-6N6MHlqZ-QDH5W9d0s-242SzJKW19LYVd7SDNQ7W3rF6zy7fZ2NCW7HVhXd6xLgbyW34Zm8m1QwL5KVjw4xl7pT_tFW6sQwlh4dG9qpW5b9kmx4YfmsVVXwWHs5cJW67W6FkWQb59LxRgW1KGvs84Qcr8nW5vLyWY6P76svW2_Gl_L868NTKW8KJw2v74XDlKN7PRxXz_VK2QVcgHVG8zj9NdW3jX2PJ25SgbLW6ktgp72-4SSTV9HgX38PY4R-W8tt91t3pdcjRW8Gp2sW6gc5rpf2YCGzC04), Amazon lost over 00 million in sales during the downtime — an estimated .2 million per minute._
+In this newsletter, I’ll explore the technical intricacies of scaling for traffic during high-demand periods, using Amazon as our case study. We'll break down the strategies and approaches that ensure a smooth service, no matter how many people search for products, click "add to cart", or place orders.
+
+Whether you’re a tech enthusiast, an e-commerce entrepreneur, or just someone who wants to understand what happens behind the scenes during these mega-sale events, this journey into Amazon’s world of scalability will be enlightening.
+
+ 
+
+Let’s explore the importance of availability bound to scalable systems.
 
