@@ -65,8 +65,23 @@ When deploying services, an uptime of 99.999% (five 9s) is assumed as the perfec
 A downtime of 0.001% equals less than 6 minutes–a service will be down for around 6 minutes in an entire year. Now, 6 minutes in a year doesn’t sound like much, but for services like Amazon, a minute can cost them around $1.2 million in sales, especially on events like Prime Day.
 
 
-(https://learn.educative.io/e3t/Ctc/RG+113/cz5H404/VVFj0y5hLs29W3jHcCF7pmsDhW197v5Z5hB8R6N2C5czq3qgyTW8wLKSR6lZ3ncN8qGpsX-hP3NW1fVs2w8vNvhNW7H8lrt3WDwrnW973fpN6Tk-GGW90Mr75991YRVW1Hdqtk1Fz6d3N8thNXL3Gwf0W7_Gz6b2PVZSqW6B10cX2NR8t3W4_zs5p3zHxC7W77Vqq59kg9LZW1NMp9l8F2gm9W67TPK32xWr3sVcLZGb6mbZNsW9fKpyT1_zq9hN6PtwrbmqN9_N17k3K7j6pByW72qWb313S0zWW6Q6QMy9gkzS8Vpvb6K4TX_T3W4nx4Jk3vCnB7W8vwQ0c4F5hYbW2B3gFq2jYPwzVQKd2l4kHv98W7KL4374n7bplW1d4bPX1DyclHW6rH6r13bgfRQW2M4qmz5hPy00dr_J5q04) of Amazon Prime Day for 2024 by looking at their sales history. Take a look at the graph below:
-
-
 Based on the [expected revenue of 2024](https://learn.educative.io/e3t/Ctc/RG+113/cz5H404/VVFj0y5hLs29W3jHcCF7pmsDhW197v5Z5hB8R6N2C5czq3qgyTW8wLKSR6lZ3ncN8qGpsX-hP3NW1fVs2w8vNvhNW7H8lrt3WDwrnW973fpN6Tk-GGW90Mr75991YRVW1Hdqtk1Fz6d3N8thNXL3Gwf0W7_Gz6b2PVZSqW6B10cX2NR8t3W4_zs5p3zHxC7W77Vqq59kg9LZW1NMp9l8F2gm9W67TPK32xWr3sVcLZGb6mbZNsW9fKpyT1_zq9hN6PtwrbmqN9_N17k3K7j6pByW72qWb313S0zWW6Q6QMy9gkzS8Vpvb6K4TX_T3W4nx4Jk3vCnB7W8vwQ0c4F5hYbW2B3gFq2jYPwzVQKd2l4kHv98W7KL4374n7bplW1d4bPX1DyclHW6rH6r13bgfRQW2M4qmz5hPy00dr_J5q04), Amazon will make approximately $5 million per minute in sales. Now, let’s see how the 9s of availability affect the downtime and, hence, the loss in revenue of Amazon Prime Day:
+
+![Availability](https://github.com/rajeshamdev/systemDesign/blob/main/images/Five9sAvailability.png)
+
+
+# Isn't Amazon Web Services (AWS) good enough?
+
+We know AWS (Amazon’s cloud service) is the powerhouse of tools and services designed to ensure applications remain up and running. It provides everything from autoscaling to elastic load balancing (ELB) to meet the surges that Amazon faced on its Amazon Prime Day. Despite the best-laid tools, Amazon still faced significant downtime.
+
+I had a similar thought after the outage, but when I focused on the real causes, I realized that the culprit often isn’t the tools themselves but how they are configured and utilized. The real challenge lies in employing these tools correctly and efficiently. It’s a reminder that even with AWS’s capabilities, meticulous attention to detail in setup and management is crucial. Engineers need to ensure that every aspect of the infrastructure is finely tuned and that there’s a robust plan for handling unexpected issues.
+
+Let’s understand the design of the Amazon system by focusing on availability and scalability.
+
+
+# An overview of Amazon's e-commerce infrastructure
+ 
+Amazon started as an online bookstore and is now the biggest e-commerce store with numerous products. Let’s see how the Amazon e-commerce platform works for selling and purchasing goods.
+
+The Amazon system needs to be highly scalable and available to provide millions of transactions per day in events such as Amazon Prime Day. Yes, you guessed it right, it should be performant and consistent as well, which, for the time being, will be considered secondary metrics; the primary metrics are scalability and availability. Let’s have a walkthrough of the Amazon backend infrastructure as given in the following high-level design:
 
