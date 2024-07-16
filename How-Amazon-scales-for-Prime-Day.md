@@ -123,6 +123,29 @@ Let’s see what techniques Amazon uses to ensure scalability and availability i
 
 
 
+# Key takeaways from the Amazon outage
+ 
+
+Amazon’s 2018 Prime Day outage highlights several important lessons for managing high-demand periods for engineering teams and tech enthusiasts:
+
+ * Building a perfect system is impossible, but there is nothing wrong with trying to achieve a perfectly designed system. How do you achieve that? Make your design as simple as possible and evolve slowly to avoid useless complexities.
+
+ * Blame the configuration management or load testing teams; systems inevitably fail, even tech giants like Amazon, Meta, Google, etc. Surprisingly, if you visit independent services like Downdetector, you may find your favorite application struggling to provide service in some parts of the world. The important thing here is the preparation for such incidents, the mitigation techniques to employ before they happen, a contingency plan after they occur, and the learning that comes from failures.
+
+ * Faulty capacity estimation is one of the main reasons why systems fail. You design systems and prepare for the traffic you estimate. A faulty estimation leads to a faulty design. Therefore, **always base your math on meaningful assumptions and intelligent guesses** to make informed design decisions.
+
+
+# Conclusion
+
+ 
+A system like Amazon needs to analyze user behavior and usage patterns and predict traffic spikes. This can be achieved via advanced analytics, where metrics such as peak viewing times, popular content, and regional user distribution are continuously monitored.
+
+Furthermore, traffic patterns can be predicted through big data analytics technology, and the system can be prepared for potential surges. Simultaneously, monitoring systems can provide great insight into current usage and can provide better resource management.
+
+To handle peak loads effectively, it’s essential to introduce autoscaling systems that adjust the number of servers according to the demand. AWS utilize autoscaling groups to automatically add or remove instances based on fluctuations in traffic.
+
+The combination of predictive analytics with reactive scaling and load balancing will enable the system to manage peak loads optimally without sacrificing performance.
+
 
 
 
