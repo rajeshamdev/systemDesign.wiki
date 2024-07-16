@@ -24,7 +24,7 @@ While Amazon has not disclosed all the technical details, we can analyze the cau
 
 1. While Amazon uses autoscaling to handle surges in traffic, there were **delays in scaling up resources due to configuration issues with Amazon’s systems and services**. This forced Amazon to manually deploy servers to meet the traffic load, which cost time and money.
 
-The CNBC report shows that the surge in traffic was one of the main factors Amazon couldn’t handle—it made the service unavailable. The system received approximately 63.5 million requests per second on its storage and computational service (Sable).
+The CNBC report shows that the surge in traffic was one of the main factors Amazon couldn’t handle—it made the service unavailable. The system received approximately **63.5 million requests per second** on its storage and computational service (Sable).
 
  
 
