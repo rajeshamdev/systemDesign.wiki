@@ -113,6 +113,19 @@ Let’s look at some techniques that can be adopted to ensure the scalability an
 
 
 
+In reality, ensuring a seamless experience, even on big days, requires a lot of engineering brilliance and commitment to consistent improvement. That’s only the first half of the problem. What happens if there is a failure? That’s the second half! You need standby engineering teams on high alert with contingency plan(s) to ensure you recover quickly and successfully.
+
+Let’s see what techniques Amazon uses to ensure scalability and availability in the following table:
+
+
+![Scale Techniques](https://github.com/rajeshamdev/systemDesign/blob/main/images/ScaleTechniques.png)
+
+
+
+
+
+
+
 
 
 
