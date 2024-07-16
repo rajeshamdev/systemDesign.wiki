@@ -46,3 +46,5 @@ Let’s look at how Amazon processes a user’s request.
 
 A single API request, such as purchasing an item or performing a search, fans out to multiple backend services like inventory, payment, shipping, index, and recommendation. Each service must handle part of the request to fulfill it successfully. When scaling, all these backend services need to be scaled together to manage increased load effectively, as seen in the purchasing and search examples below:
 
+![Amazon Fanning out requests](https://github.com/rajeshamdev/systemDesign/blob/main/images/AmazonRequestsFanning.png)
+
